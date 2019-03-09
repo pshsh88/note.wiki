@@ -1,7 +1,7 @@
 ## 개발 도구
 #### - Node.js
 #### - Yarn
-#### - VS Code
+#### - [VS Code](https://github.com/pshsh88/note/wiki/VS-Code)
 #### - Git
  
 ## Client
