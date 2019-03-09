@@ -40,3 +40,21 @@ render() {
    - class가 Javascript에 존재하는 키워드이기 때문
  - JSX에서는 HTML 태그를 항상 닫아주어야 함.
    - Virtual DOM 트리 구조 생성 이슈
+ - 주석
+   - Element 밖에서는 { /* */ } 로 자바스크립트 표현식과 같이 사용
+```javascript
+return (
+   <div>
+      { /* 주석 가능 */ }
+   </div>
+);
+```
+   - self-closed Element 에서는 태그 안에서 // 또는 /* */ 와 같이 주석 처리 가능.
+```javascript
+return (
+    <div
+       // 주석 가능
+       /* 주석 가능 */
+    />
+);
+```
