@@ -1,9 +1,9 @@
-### 개발 툴
-##### - Node.js
-##### - VSCode
+## 개발 툴
+#### - Node.js
+#### - VSCode
  
-### Client
-##### - React
+## Client
+#### - React
 
-### Server
-##### - Spring
+## Server
+#### - Spring
