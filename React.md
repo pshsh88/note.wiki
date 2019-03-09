@@ -36,5 +36,7 @@ render() {
     );
   }
 ```
- - class 대신 className 사용 (class가 Javascript에 존재하는 키워드이기 때문)
+ - class 대신 className 사용
+   - class가 Javascript에 존재하는 키워드이기 때문
  - JSX에서는 HTML 태그를 항상 닫아주어야 함.
+   - Virtual DOM 트리 구조 생성 이슈
