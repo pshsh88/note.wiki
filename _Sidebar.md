@@ -2,6 +2,7 @@
 #### - Node.js
 #### - Yarn
 #### - VS Code
+#### - Git
  
 ## Client
 #### - [React](https://github.com/pshsh88/note/wiki/React)
