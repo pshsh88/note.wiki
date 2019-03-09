@@ -19,4 +19,20 @@ render() {
   );
 }
 ```
- - JSX 내에 { } 로 자바스크립트 표현식 사용 가능
+ - JSX 내에 { } 로 자바스크립트 표현식 사용 가능.
+   - if문은 사용 불가능. 삼항 연산자로 처리하거나 외부에서 처리해서 전달
+ - style 적용
+   - 문자열 형태로 적용불가. 
+```javascript
+  render() {
+    const style = {
+      backgroundColor: 'gray',
+      border: '1px solid black'
+    }
+    return (
+      <div>
+        <div style={style}></div>
+      </div>
+    );
+  }
+```
