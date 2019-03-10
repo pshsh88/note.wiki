@@ -58,3 +58,15 @@ return (
     />
 );
 ```
+
+## Component
+ - props
+   - ES6 stage-2 의 transform-class-properties 문법으로 default 초기화 가능
+```
+class TestComponent extends Component {
+   static defaultProps = {
+      name: 'default name'
+   }
+   ...
+}
+```
