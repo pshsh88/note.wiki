@@ -100,3 +100,51 @@
   * 이름은 camelCase로 작성
   * 이벤트 설정 시 함수 형태로 전달
   * DOM 요소에만 이벤트 설정 가능
+* 이벤트 바인딩 방식 1 - Element에 직접 설정
+  ```javascript
+  renturn () {
+     ...
+     <input onChange={
+          (e) => {
+               console.log(e)
+           }
+       }
+     />
+     ...
+  }
+  ```
+* 이벤트 바인딩 방식 2 - 메서드 정의하여 설정
+  ```javascript
+  class Test extends Component {
+     ..
+     constructor(props) {
+         super(props);
+         this.handleChange = this.handleChange.bind(this);
+     }
+
+     handleChange(e) {
+        console.log(e)
+     }
+     renturn () {
+        ...
+        <input onChange={this.handleChange}/>
+        ...
+     }
+  }
+  ```
+* 이벤트 바인딩 방식 3 - Property Initializer Syntax 사용
+  * this 참조를 편하게 할 수 있음.
+  ```javascript
+  class Test extends Component {
+     ..
+     handleChange = (e) => {
+        // this 참조 가능
+        console.log(e)
+     }
+     renturn () {
+        ...
+        <input onChange={this.handleChange}/>
+        ...
+     }
+  }  
+  ```
