@@ -75,4 +75,22 @@
     * number, string 뿐 아니라 oneOf, arrayOf, shape등 디테일하게 가능
 
 * state
-  * 
+  * this.setState
+    ```
+    this.setState({
+       수정할 필드 이름: 값, 
+       ...
+    })
+    ```
+  * 초기 state 정의
+    * constructor 에서도 가능하나 transform-class-properties 문법으로도 가능.
+      ```
+      class Test extends Component {
+         state = {
+            test: 0
+         }
+         ...
+      }
+      ```
+  * state 값 업데이트 시 직접 접근으로 하는 경우 컴포넌트 리렌더링이 트리거링 되지 않으므로 주의
+    * this.forceUpdate() 로 강제 리렌더링은 가능하나 비효율적
