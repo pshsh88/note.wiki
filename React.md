@@ -94,3 +94,9 @@
       ```
   * state 값 업데이트 시 직접 접근으로 하는 경우 컴포넌트 리렌더링이 트리거링 되지 않으므로 주의
     * this.forceUpdate() 로 강제 리렌더링은 가능하나 비효율적
+
+## [Event](https://reactjs.org/docs/events.html)
+* 이벤트 사용 시 주의 사항
+  * 이름은 camelCase로 작성
+  * 이벤트 설정 시 함수 형태로 전달
+  * DOM 요소에만 이벤트 설정 가능
