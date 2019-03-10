@@ -5,68 +5,74 @@
 - Git : 형상 관리
 
 ## JSX
-- 컴포넌트 내부 DOM 트리 구조를 하나의 부모 Element로 리턴해야 함.
-- [Fragment](https://reactjs.org/docs/fragments.html)
+* 컴포넌트 내부 DOM 트리 구조를 하나의 부모 Element로 리턴해야 함.
+* [Fragment](https://reactjs.org/docs/fragments.html)
   : 불필요한 div로 감싸지 않고 Fragment로 처리 가능
-```javascript
-render() {
-  return (
-    <React.Fragment>
-      <ChildA />
-      <ChildB />
-      <ChildC />
-    </React.Fragment>
-  );
-}
-```
- - JSX 내에 { } 로 자바스크립트 표현식 사용 가능.
-   - if문은 사용 불가능. 삼항 연산자로 처리하거나 외부에서 처리해서 전달
- - style 적용
-   - 문자열 형태로 적용불가. 
-```javascript
-  render() {
-    const style = {
-      backgroundColor: 'gray',
-      border: '1px solid black'
-    }
+   ```javascript
+   render() {
+     return (
+       <React.Fragment>
+         <ChildA />
+         <ChildB />
+         <ChildC />
+       </React.Fragment>
+     );
+   }
+   ```
+* JSX 내에 { } 로 자바스크립트 표현식 사용 가능.
+  * if문은 사용 불가능. 삼항 연산자로 처리하거나 외부에서 처리해서 전달
+* style 적용
+  * 문자열 형태로 적용불가. 
+      ```javascript
+      render() {
+        const style = {
+          backgroundColor: 'gray',
+          border: '1px solid black'
+        }
+        return (
+          <div>
+            <div style={style}></div>
+          </div>
+        );
+      }
+      ```
+* class 대신 className 사용
+  * class가 Javascript에 존재하는 키워드이기 때문
+* JSX에서는 HTML 태그를 항상 닫아주어야 함.
+  * Virtual DOM 트리 구조 생성 이슈
+* 주석
+  * Element 밖에서는 { /* */ } 로 자바스크립트 표현식과 같이 사용
+    ```javascript
     return (
-      <div>
-        <div style={style}></div>
-      </div>
+       <div>
+          { /* 주석 가능 */ }
+       </div>
     );
-  }
-```
- - class 대신 className 사용
-   - class가 Javascript에 존재하는 키워드이기 때문
- - JSX에서는 HTML 태그를 항상 닫아주어야 함.
-   - Virtual DOM 트리 구조 생성 이슈
- - 주석
-   - Element 밖에서는 { /* */ } 로 자바스크립트 표현식과 같이 사용
-```javascript
-return (
-   <div>
-      { /* 주석 가능 */ }
-   </div>
-);
-```
-   - self-closed Element 에서는 태그 안에서 // 또는 /* */ 와 같이 주석 처리 가능.
-```javascript
-return (
-    <div
-       // 주석 가능
-       /* 주석 가능 */
-    />
-);
-```
+    ```
+  * self-closed Element 에서는 태그 안에서 // 또는 /* */ 와 같이 주석 처리 가능.
+    ```javascript
+    return (
+        <div
+           // 주석 가능
+           /* 주석 가능 */
+        />
+    );
+    ```
 
 ## Component
- - props
-   - ES6 stage-2 의 transform-class-properties 문법으로 default 초기화 가능
-```
-class TestComponent extends Component {
-   static defaultProps = {
-      name: 'default name'
-   }
-   ...
-}
-```
+* props
+  * 문자열 이외의 값 전달 시에는 { } 로 감싸서 전달해야 함.
+  * ES6 stage-2 의 transform-class-properties 문법으로 default 초기화 가능
+    ```
+    class TestComponent extends Component {
+       static defaultProps = {
+          name: 'default name'
+       }
+       ...
+    }
+    ```
+  * [propTypes](https://reactjs.org/docs/typechecking-with-proptypes.html)
+    * number, string 뿐 아니라 oneOf, arrayOf, shape등 디테일하게 가능
+
+* state
+  * 
