@@ -4,7 +4,7 @@
 - VS Code : 에디터
 - Git : 형상 관리
 
-## JSX
+## [JSX](https://reactjs.org/docs/introducing-jsx.html)
 * 컴포넌트 내부 DOM 트리 구조를 하나의 부모 Element로 리턴해야 함.
 * [Fragment](https://reactjs.org/docs/fragments.html)
   : 불필요한 div로 감싸지 않고 Fragment로 처리 가능
@@ -59,7 +59,7 @@
     );
     ```
 
-## Component
+## [Component](https://reactjs.org/docs/components-and-props.html)
 * props
   * 문자열 이외의 값 전달 시에는 { } 로 감싸서 전달해야 함.
   * ES6 stage-2 의 transform-class-properties 문법으로 default 초기화 가능
@@ -74,7 +74,7 @@
   * [propTypes](https://reactjs.org/docs/typechecking-with-proptypes.html)
     * number, string 뿐 아니라 oneOf, arrayOf, shape등 디테일하게 가능
 
-* state
+* [state](https://reactjs.org/docs/state-and-lifecycle.html)
   * this.setState
     ```
     this.setState({
