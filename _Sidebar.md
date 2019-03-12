@@ -8,4 +8,4 @@
 #### - [React](https://github.com/pshsh88/note/wiki/React)
 #### - [ES6](https://github.com/pshsh88/note/wiki/ES6)
 #### - Spring
-#### - Linux
+#### - [Linux](https://github.com/pshsh88/note/wiki/Linux)
