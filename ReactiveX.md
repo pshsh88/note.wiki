@@ -25,8 +25,13 @@
         final ExecutorService executor = Executors.newFixedThreadPool(10);
         final Scheduler pooledScheduler = Schedulers.from(executor);
       ```
+  * Schedulers.immediate()
+    * 현재 쓰레드에서 즉시 작업을 수행하는 스케줄러인데, rx v2에서는 없어짐. <br>(이유는 아래와 같음. trampoline을 대신 사용하라고 함)
+    ```
+    The immediate scheduler is not present in 2.x. It was frequently misused and didn't implement the Scheduler specification correctly anyway; it contained blocking sleep for delayed action and didn't support recursive scheduling at all. Use Schedulers.trampoline()instead.
+    ```
 * Scheduler 사용
-  * subscribeOn() 을 통해 흐름이(Observable) 수행될 쓰레드를 지정할 수 있음.
+  * subscribeOn() 을 통해 흐름이(Observable) 수행될 쓰레드를 지정할 수 있음.<br>
     참고 : blockingSubscribe는 항상 메인 쓰레드에서 수행됨.
     ```java
         Observable.just("a", "b", "c")
@@ -75,7 +80,7 @@
 
 * 병렬 처리
   * Observable 기준
-    궁금증 : subscribe는 왜 Single Thread로만 되는 것인가?
+    * 궁금증 : subscribe는 왜 Single Thread로만 되는 것인가? multiple thread 에 의한 subscribe가 왜 안되지? 
     ```java
         Observable.range(1, 100)
                 .flatMap(i -> Observable.just(i)
@@ -294,13 +299,13 @@
         Flowable.range(1, 100)
                 .parallel(50)
                 .runOn(Schedulers.io())
-                .sequential()
                 .flatMap(i -> Flowable.just(i)
                         .subscribeOn(Schedulers.io())
                         .map(in -> {
                             System.out.println(in + ", " + Thread.currentThread().getName());
                             return in;
                         }))
+                .sequential()
                 .subscribe(e -> System.out.println("subscribe : " + e + ", " + Thread.currentThread().getName()));
 
      7, RxCachedThreadScheduler-9
