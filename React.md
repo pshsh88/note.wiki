@@ -1,8 +1,8 @@
 ## 개발 환경 설정
-- Node.js : Javascript Runtime
-- Yarn : 패키지 매니저
-- VS Code : 에디터
-- Git : 형상 관리
+* Node.js : Javascript Runtime
+* Yarn : 패키지 매니저
+* VS Code : 에디터
+* Git : 형상 관리
 
 ## [JSX](https://reactjs.org/docs/introducing-jsx.html)
 * 컴포넌트 내부 DOM 트리 구조를 하나의 부모 Element로 리턴해야 함.
