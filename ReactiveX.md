@@ -80,6 +80,7 @@
 
 * 병렬 처리
   * Observable 기준
+    * Observable로 parallel 을 하려면 내부에서 Observable로 Wrapping해서 flatMap으로 흐름을 쪼개서 처리해야 함.
     * 궁금증 : subscribe는 왜 Single Thread로만 되는 것인가? multiple thread 에 의한 subscribe가 왜 안되지? 
     ```java
         Observable.range(1, 100)
@@ -89,7 +90,6 @@
                                 System.out.println(in + ", " + Thread.currentThread().getName());
                                 return in;
                             }))
-                .map(Object::toString)
                 .observeOn(Schedulers.io())
                 .subscribe(e -> System.out.println("subscribe : " + e + ", " + Thread.currentThread().getName()));
 
@@ -114,63 +114,7 @@
      25, RxCachedThreadScheduler-12
      21, RxCachedThreadScheduler-9
      19, RxCachedThreadScheduler-3
-     18, RxCachedThreadScheduler-2
-     17, RxCachedThreadScheduler-1
-     16, RxCachedThreadScheduler-4
-     30, RxCachedThreadScheduler-12
-     32, RxCachedThreadScheduler-3
-     29, RxCachedThreadScheduler-10
-     27, RxCachedThreadScheduler-8
-     26, RxCachedThreadScheduler-5
-     24, RxCachedThreadScheduler-6
-     40, RxCachedThreadScheduler-5
-     23, RxCachedThreadScheduler-7
-     subscribe : 5, RxCachedThreadScheduler-11
-     subscribe : 6, RxCachedThreadScheduler-11
-     39, RxCachedThreadScheduler-8
-     43, RxCachedThreadScheduler-5
-     38, RxCachedThreadScheduler-10
-     41, RxCachedThreadScheduler-14
-     37, RxCachedThreadScheduler-3
-     36, RxCachedThreadScheduler-12
-     35, RxCachedThreadScheduler-4
-     48, RxCachedThreadScheduler-10
-     34, RxCachedThreadScheduler-1
-     33, RxCachedThreadScheduler-2
-     51, RxCachedThreadScheduler-12
-     28, RxCachedThreadScheduler-13
-     31, RxCachedThreadScheduler-9
-     56, RxCachedThreadScheduler-12
-     55, RxCachedThreadScheduler-2
-     54, RxCachedThreadScheduler-1
-     53, RxCachedThreadScheduler-10
-     52, RxCachedThreadScheduler-4
-     50, RxCachedThreadScheduler-3
-     59, RxCachedThreadScheduler-9
-     60, RxCachedThreadScheduler-12
-     45, RxCachedThreadScheduler-15
-     49, RxCachedThreadScheduler-14
-     63, RxCachedThreadScheduler-10
-     64, RxCachedThreadScheduler-4
-     47, RxCachedThreadScheduler-5
-     68, RxCachedThreadScheduler-15
-     69, RxCachedThreadScheduler-14
-     46, RxCachedThreadScheduler-8
-     44, RxCachedThreadScheduler-7
-     74, RxCachedThreadScheduler-14
-     subscribe : 7, RxCachedThreadScheduler-11
-     42, RxCachedThreadScheduler-6
-     subscribe : 8, RxCachedThreadScheduler-11
-     75, RxCachedThreadScheduler-8
-     76, RxCachedThreadScheduler-7
-     73, RxCachedThreadScheduler-15
-     71, RxCachedThreadScheduler-4
-     72, RxCachedThreadScheduler-5
-     77, RxCachedThreadScheduler-17
-     70, RxCachedThreadScheduler-10
-     67, RxCachedThreadScheduler-12
-     66, RxCachedThreadScheduler-9
-     65, RxCachedThreadScheduler-3
+        ... 중략 ...
      62, RxCachedThreadScheduler-1
      61, RxCachedThreadScheduler-2
      58, RxCachedThreadScheduler-16
@@ -212,100 +156,18 @@
      subscribe : 20, RxCachedThreadScheduler-11
      subscribe : 25, RxCachedThreadScheduler-11
      subscribe : 21, RxCachedThreadScheduler-11
-     subscribe : 19, RxCachedThreadScheduler-11
-     subscribe : 18, RxCachedThreadScheduler-11
-     subscribe : 17, RxCachedThreadScheduler-11
-     subscribe : 16, RxCachedThreadScheduler-11
-     subscribe : 30, RxCachedThreadScheduler-11
-     subscribe : 32, RxCachedThreadScheduler-11
-     subscribe : 29, RxCachedThreadScheduler-11
-     subscribe : 27, RxCachedThreadScheduler-11
-     subscribe : 26, RxCachedThreadScheduler-11
-     subscribe : 24, RxCachedThreadScheduler-11
-     subscribe : 40, RxCachedThreadScheduler-11
-     subscribe : 23, RxCachedThreadScheduler-11
-     subscribe : 39, RxCachedThreadScheduler-11
-     subscribe : 43, RxCachedThreadScheduler-11
-     subscribe : 38, RxCachedThreadScheduler-11
-     subscribe : 41, RxCachedThreadScheduler-11
-     subscribe : 37, RxCachedThreadScheduler-11
-     subscribe : 36, RxCachedThreadScheduler-11
-     subscribe : 35, RxCachedThreadScheduler-11
-     subscribe : 48, RxCachedThreadScheduler-11
-     subscribe : 34, RxCachedThreadScheduler-11
-     subscribe : 33, RxCachedThreadScheduler-11
-     subscribe : 51, RxCachedThreadScheduler-11
-     subscribe : 28, RxCachedThreadScheduler-11
-     subscribe : 31, RxCachedThreadScheduler-11
-     subscribe : 56, RxCachedThreadScheduler-11
-     subscribe : 55, RxCachedThreadScheduler-11
-     subscribe : 54, RxCachedThreadScheduler-11
-     subscribe : 53, RxCachedThreadScheduler-11
-     subscribe : 52, RxCachedThreadScheduler-11
-     subscribe : 50, RxCachedThreadScheduler-11
-     subscribe : 59, RxCachedThreadScheduler-11
-     subscribe : 60, RxCachedThreadScheduler-11
-     subscribe : 45, RxCachedThreadScheduler-11
-     subscribe : 49, RxCachedThreadScheduler-11
-     subscribe : 63, RxCachedThreadScheduler-11
-     subscribe : 64, RxCachedThreadScheduler-11
-     subscribe : 47, RxCachedThreadScheduler-11
-     subscribe : 68, RxCachedThreadScheduler-11
-     subscribe : 69, RxCachedThreadScheduler-11
-     subscribe : 46, RxCachedThreadScheduler-11
-     subscribe : 44, RxCachedThreadScheduler-11
-     subscribe : 74, RxCachedThreadScheduler-11
-     subscribe : 42, RxCachedThreadScheduler-11
-     subscribe : 75, RxCachedThreadScheduler-11
-     subscribe : 76, RxCachedThreadScheduler-11
-     subscribe : 73, RxCachedThreadScheduler-11
-     subscribe : 71, RxCachedThreadScheduler-11
-     subscribe : 72, RxCachedThreadScheduler-11
-     subscribe : 77, RxCachedThreadScheduler-11
-     subscribe : 70, RxCachedThreadScheduler-11
-     subscribe : 67, RxCachedThreadScheduler-11
-     subscribe : 66, RxCachedThreadScheduler-11
-     subscribe : 65, RxCachedThreadScheduler-11
-     subscribe : 62, RxCachedThreadScheduler-11
-     subscribe : 61, RxCachedThreadScheduler-11
-     subscribe : 58, RxCachedThreadScheduler-11
-     subscribe : 57, RxCachedThreadScheduler-11
-     subscribe : 90, RxCachedThreadScheduler-11
-     subscribe : 89, RxCachedThreadScheduler-11
-     subscribe : 88, RxCachedThreadScheduler-11
-     subscribe : 87, RxCachedThreadScheduler-11
-     subscribe : 86, RxCachedThreadScheduler-11
-     subscribe : 85, RxCachedThreadScheduler-11
-     subscribe : 84, RxCachedThreadScheduler-11
-     subscribe : 83, RxCachedThreadScheduler-11
-     subscribe : 82, RxCachedThreadScheduler-11
-     subscribe : 98, RxCachedThreadScheduler-11
-     subscribe : 99, RxCachedThreadScheduler-11
-     subscribe : 100, RxCachedThreadScheduler-11
-     subscribe : 81, RxCachedThreadScheduler-11
-     subscribe : 80, RxCachedThreadScheduler-11
-     subscribe : 79, RxCachedThreadScheduler-11
-     subscribe : 78, RxCachedThreadScheduler-11
-     subscribe : 97, RxCachedThreadScheduler-11
-     subscribe : 96, RxCachedThreadScheduler-11
-     subscribe : 95, RxCachedThreadScheduler-11
-     subscribe : 91, RxCachedThreadScheduler-11
-     subscribe : 94, RxCachedThreadScheduler-11
-     subscribe : 93, RxCachedThreadScheduler-11
-     subscribe : 92, RxCachedThreadScheduler-11
+       ... 이하 생략 (11 쓰레드로만 동작)
     ```
   * Flowable 기준
+    * Observable과 유사한 방법으로 구현한 경우
     ```java
         Flowable.range(1, 100)
-                .parallel(50)
-                .runOn(Schedulers.io())
                 .flatMap(i -> Flowable.just(i)
                         .subscribeOn(Schedulers.io())
                         .map(in -> {
                             System.out.println(in + ", " + Thread.currentThread().getName());
                             return in;
                         }))
-                .sequential()
                 .subscribe(e -> System.out.println("subscribe : " + e + ", " + Thread.currentThread().getName()));
 
      7, RxCachedThreadScheduler-9
@@ -373,27 +235,7 @@
      98, RxCachedThreadScheduler-8
      99, RxCachedThreadScheduler-16
      97, RxCachedThreadScheduler-13
-     96, RxCachedThreadScheduler-17
-     94, RxCachedThreadScheduler-2
-     91, RxCachedThreadScheduler-20
-     90, RxCachedThreadScheduler-6
-     89, RxCachedThreadScheduler-10
-     88, RxCachedThreadScheduler-50
-     87, RxCachedThreadScheduler-35
-     85, RxCachedThreadScheduler-7
-     86, RxCachedThreadScheduler-14
-     83, RxCachedThreadScheduler-26
-     82, RxCachedThreadScheduler-1
-     81, RxCachedThreadScheduler-25
-     79, RxCachedThreadScheduler-41
-     80, RxCachedThreadScheduler-24
-     76, RxCachedThreadScheduler-18
-     75, RxCachedThreadScheduler-19
-     74, RxCachedThreadScheduler-21
-     71, RxCachedThreadScheduler-38
-     72, RxCachedThreadScheduler-36
-     70, RxCachedThreadScheduler-11
-     69, RxCachedThreadScheduler-39
+      ... 중략 ...
      67, RxCachedThreadScheduler-48
      68, RxCachedThreadScheduler-40
      64, RxCachedThreadScheduler-49
@@ -420,92 +262,28 @@
      subscribe : 25, RxCachedThreadScheduler-9
      subscribe : 26, RxCachedThreadScheduler-9
      subscribe : 27, RxCachedThreadScheduler-9
-     subscribe : 28, RxCachedThreadScheduler-9
-     subscribe : 29, RxCachedThreadScheduler-9
-     subscribe : 30, RxCachedThreadScheduler-9
-     subscribe : 31, RxCachedThreadScheduler-9
-     subscribe : 32, RxCachedThreadScheduler-9
-     subscribe : 33, RxCachedThreadScheduler-9
-     subscribe : 34, RxCachedThreadScheduler-9
-     subscribe : 35, RxCachedThreadScheduler-9
-     subscribe : 3, RxCachedThreadScheduler-9
-     subscribe : 1, RxCachedThreadScheduler-9
-     subscribe : 2, RxCachedThreadScheduler-9
-     subscribe : 4, RxCachedThreadScheduler-9
-     subscribe : 5, RxCachedThreadScheduler-9
-     subscribe : 6, RxCachedThreadScheduler-9
-     subscribe : 8, RxCachedThreadScheduler-9
-     subscribe : 9, RxCachedThreadScheduler-9
-     subscribe : 10, RxCachedThreadScheduler-9
-     subscribe : 11, RxCachedThreadScheduler-9
-     subscribe : 12, RxCachedThreadScheduler-9
-     subscribe : 13, RxCachedThreadScheduler-9
-     subscribe : 15, RxCachedThreadScheduler-9
-     subscribe : 16, RxCachedThreadScheduler-9
-     subscribe : 17, RxCachedThreadScheduler-9
-     subscribe : 36, RxCachedThreadScheduler-9
-     subscribe : 37, RxCachedThreadScheduler-9
-     subscribe : 38, RxCachedThreadScheduler-9
-     subscribe : 39, RxCachedThreadScheduler-9
-     subscribe : 40, RxCachedThreadScheduler-9
-     subscribe : 41, RxCachedThreadScheduler-9
-     subscribe : 42, RxCachedThreadScheduler-9
-     subscribe : 43, RxCachedThreadScheduler-9
-     subscribe : 44, RxCachedThreadScheduler-9
-     subscribe : 45, RxCachedThreadScheduler-9
-     subscribe : 46, RxCachedThreadScheduler-9
-     subscribe : 47, RxCachedThreadScheduler-9
-     subscribe : 48, RxCachedThreadScheduler-9
-     subscribe : 49, RxCachedThreadScheduler-9
-     subscribe : 50, RxCachedThreadScheduler-9
-     subscribe : 51, RxCachedThreadScheduler-9
-     subscribe : 52, RxCachedThreadScheduler-9
-     subscribe : 54, RxCachedThreadScheduler-9
-     subscribe : 55, RxCachedThreadScheduler-9
-     subscribe : 56, RxCachedThreadScheduler-9
-     subscribe : 57, RxCachedThreadScheduler-9
-     subscribe : 58, RxCachedThreadScheduler-9
-     subscribe : 59, RxCachedThreadScheduler-9
-     subscribe : 60, RxCachedThreadScheduler-9
-     subscribe : 61, RxCachedThreadScheduler-9
-     subscribe : 62, RxCachedThreadScheduler-9
-     subscribe : 63, RxCachedThreadScheduler-9
-     subscribe : 64, RxCachedThreadScheduler-9
-     subscribe : 65, RxCachedThreadScheduler-9
-     subscribe : 66, RxCachedThreadScheduler-9
-     subscribe : 67, RxCachedThreadScheduler-9
-     subscribe : 68, RxCachedThreadScheduler-9
-     subscribe : 69, RxCachedThreadScheduler-9
-     subscribe : 70, RxCachedThreadScheduler-9
-     subscribe : 71, RxCachedThreadScheduler-9
-     subscribe : 72, RxCachedThreadScheduler-9
-     subscribe : 73, RxCachedThreadScheduler-9
-     subscribe : 74, RxCachedThreadScheduler-9
-     subscribe : 75, RxCachedThreadScheduler-9
-     subscribe : 76, RxCachedThreadScheduler-9
-     subscribe : 77, RxCachedThreadScheduler-9
-     subscribe : 78, RxCachedThreadScheduler-9
-     subscribe : 79, RxCachedThreadScheduler-9
-     subscribe : 80, RxCachedThreadScheduler-9
-     subscribe : 81, RxCachedThreadScheduler-9
-     subscribe : 82, RxCachedThreadScheduler-9
-     subscribe : 83, RxCachedThreadScheduler-9
-     subscribe : 84, RxCachedThreadScheduler-9
-     subscribe : 85, RxCachedThreadScheduler-9
-     subscribe : 86, RxCachedThreadScheduler-9
-     subscribe : 87, RxCachedThreadScheduler-9
-     subscribe : 88, RxCachedThreadScheduler-9
-     subscribe : 89, RxCachedThreadScheduler-9
-     subscribe : 90, RxCachedThreadScheduler-9
-     subscribe : 91, RxCachedThreadScheduler-9
-     subscribe : 92, RxCachedThreadScheduler-9
-     subscribe : 93, RxCachedThreadScheduler-9
-     subscribe : 94, RxCachedThreadScheduler-9
-     subscribe : 95, RxCachedThreadScheduler-9
-     subscribe : 96, RxCachedThreadScheduler-9
-     subscribe : 97, RxCachedThreadScheduler-9
-     subscribe : 98, RxCachedThreadScheduler-9
-     subscribe : 99, RxCachedThreadScheduler-9
-     subscribe : 100, RxCachedThreadScheduler-9
-     subscribe : 53, RxCachedThreadScheduler-9
+      ... 이하 생략
+    ```
+    * parallel을 사용했지만 sequential로 흐름을 하나로 합친 경우
+    ```
+        Flowable.range(1, 100)
+                .parallel(50) // 50개의 레일을 통해 처리
+                .runOn(Schedulers.io()) // io Scheduler 쓰레드풀에서 작업 수행
+                .flatMap(i -> Flowable.just(i)
+                        .subscribeOn(Schedulers.io())
+                        .map(in -> {
+                            System.out.println(in + ", " + Thread.currentThread().getName());
+                            return in;
+                        }))
+                .sequential() // sequential은 흐름을 하나로 합치기 때문에 subscribe가 하나의 Thread에서 처리 됨.
+                .subscribe(e -> System.out.println("subscribe : " + e + ", " + Thread.currentThread().getName()));
+    ```
+    * parallel을 통한 간단한 병렬 처리
+    ```
+        Flowable.range(1, 100)
+                .parallel(50) // 50개의 레일을 통해 처리
+                .runOn(Schedulers.io()) // io Scheduler 쓰레드풀에서 작업 수행
+                .doOnNext(e -> System.out.println("doOnNext : " + e + ", " + Thread.currentThread().getName()))
+                .sequential()
+                .subscribe();
     ```
