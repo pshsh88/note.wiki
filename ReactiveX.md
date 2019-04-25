@@ -287,3 +287,56 @@
                 .sequential()
                 .subscribe();
     ```
+
+* 아직 확인이 필요한 부분
+  * ParallelFlowable에서 Subscriber를 구현하여 사용하는 방법
+    * 레일 수 (parallelism)와 Subscriber의 수가 같아야 함. (왜?)
+    ```
+        Flowable.range(1, 10).parallel(2).runOn(Schedulers.io()).subscribe(new Subscriber[]{new Subscriber<Integer>() {
+
+            @Override
+            public void onSubscribe(Subscription s) {
+                System.out.println("OnSubscribe start" + ", " + Thread.currentThread().getName());
+                s.request(Long.MAX_VALUE);
+                System.out.println("OnSubscribe end" + ", " + Thread.currentThread().getName());
+            }
+
+            @Override
+            public void onNext(Integer v) {
+                System.out.println(v + ", " + Thread.currentThread().getName());
+            }
+
+            @Override
+            public void onError(Throwable e) {
+                e.printStackTrace();
+            }
+
+            @Override
+            public void onComplete() {
+                System.out.println("Done" + ", " + Thread.currentThread().getName());
+            }
+        }, new Subscriber<Integer>() {
+
+            @Override
+            public void onSubscribe(Subscription s) {
+                System.out.println("OnSubscribe start2" + ", " + Thread.currentThread().getName());
+                s.request(Long.MAX_VALUE);
+                System.out.println("OnSubscribe end2" + ", " + Thread.currentThread().getName());
+            }
+
+            @Override
+            public void onNext(Integer v) {
+                System.out.println(v + ", " + Thread.currentThread().getName());
+            }
+
+            @Override
+            public void onError(Throwable e) {
+                e.printStackTrace();
+            }
+
+            @Override
+            public void onComplete() {
+                System.out.println("Done" + ", " + Thread.currentThread().getName());
+            }
+
+    ```  
