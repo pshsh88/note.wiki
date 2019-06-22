@@ -14,6 +14,14 @@
  - HTML & CSS 관련
    - Beautify
    - Live Server
+   - Live Sass Compiler
+   - Highlight Matching Tag
 
 ## 버전 컨트롤
  - https://code.visualstudio.com/Docs/editor/versioncontrol
+
+
+## 유용한 기능
+ - Wrap with Abbreviation
+   - Ctrl + Shift + P > wrap 검색 
+   - tag wrapping 을 간단하게 할 수 있음.
