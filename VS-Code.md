@@ -3,12 +3,17 @@
  - [json formatting](https://code.visualstudio.com/docs/languages/json)
 
 ## 플러그인 모음
- - ESLint
- - Relative Path
- - Guides
- - Reactjs code snippets
-   - Chalampos Karypidis 버전 추천
- - Korean Language Pack for Visual Studio Code
+ - 기본 설정
+   - Relative Path
+   - Guides
+   - Korean Language Pack for Visual Studio Code
+ - Script 관련
+   - ESLint
+   - Reactjs code snippets
+     - Chalampos Karypidis 버전 추천
+ - HTML & CSS 관련
+   - Beautify
+   - Live Server
 
 ## 버전 컨트롤
  - https://code.visualstudio.com/Docs/editor/versioncontrol
