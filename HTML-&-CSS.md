@@ -1,5 +1,6 @@
 ## HTML
 * [Html Entity List](https://www.freeformatter.com/html-entities.html)
+* [W3C Validator](https://validator.w3.org/)
 
 ## CSS
 
