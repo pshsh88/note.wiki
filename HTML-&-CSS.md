@@ -3,6 +3,35 @@
 * [W3C Validator](https://validator.w3.org/)
 
 ## CSS
+* CSS 선언 방식
+  * inline
+    ```html
+    <div style="color: red;">test2</div>
+    ```
+  * embedded
+    ```html
+    <head>
+        <style>
+            div {
+                color: red;
+            }
+        </style>
+    </head>
+    <body>
+        <div>test1</div>
+        <div>test2</div>
+    </body>
+    ```
+  * link
+    ```html
+    <head>
+        <link rel="stylesheet" href="/css/test.css">
+    </head>
+    <body>
+        <div>test1</div>
+        <div>test2</div>
+    </body>
+    ```
 
 ## 유용한 Tip
 * 이모지 관련
