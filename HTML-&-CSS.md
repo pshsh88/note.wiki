@@ -3,6 +3,9 @@
 * [W3C Validator](https://validator.w3.org/)
 
 ## CSS
+* Selector
+  * https://www.w3schools.com/cssref/css_selectors.asp
+  * https://code.tutsplus.com/ko/tutorials/the-30-css-selectors-you-must-memorize--net-16048
 * CSS 선언 방식
   * inline
     ```html
