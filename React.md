@@ -17,6 +17,7 @@
 * 컴포넌트 내부 DOM 트리 구조를 하나의 부모 Element로 리턴해야 함.
 * [Fragment](https://reactjs.org/docs/fragments.html)
   : 불필요한 div로 감싸지 않고 Fragment로 처리 가능
+  : <React.Fragment></React.Fragment> 또는 <> </>
    ```javascript
    render() {
      return (
