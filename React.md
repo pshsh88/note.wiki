@@ -12,6 +12,9 @@
 * React는 더 나아가 어떤 DOM 조작을 할 지 신경쓰지 않을 수 있도록 아예 다 새로 그리는 방식으로 발전시킴
   - Virtual DOM으로 전체를 다시 그리는 성능에 대한 보완도 함.
 
+## React Docs
+* [reactjs docs](https://reactjs.org/docs/getting-started.html)
+
 ## [JSX](https://reactjs.org/docs/introducing-jsx.html)
 * HTML 형태로 입력하지만 javascript 로 변환되어 처리 됨 (https://babeljs.io/ 에서 테스트 가능)
 * 컴포넌트 내부 DOM 트리 구조를 하나의 부모 Element로 리턴해야 함.
