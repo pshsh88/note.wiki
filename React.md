@@ -4,6 +4,13 @@
 * VS Code : 에디터
 * Git : 형상 관리
 
+## React의 필요성?
+* 사용자의 인터렉션에 의한 변경들을 DOM을 직접 컨트롤하여 반영해야 함.
+  - 인터렉션이 많은 웹페이지인 경우에 DOM 조작이 더 복잡하고 유지보수가 어려워짐
+* Backbone, Angular 등은 이런 문제를 해결하기 위해 Data 변경에 따른 DOM 조작을 간소화
+* React는 더 나아가 어떤 DOM 조작을 할 지 신경쓰지 않을 수 있도록 아예 다 새로 그리는 방식으로 발전시킴
+  - Virtual DOM으로 전체를 다시 그리는 성능에 대한 보완도 함.
+
 ## [JSX](https://reactjs.org/docs/introducing-jsx.html)
 * 컴포넌트 내부 DOM 트리 구조를 하나의 부모 Element로 리턴해야 함.
 * [Fragment](https://reactjs.org/docs/fragments.html)
