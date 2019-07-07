@@ -86,6 +86,19 @@
        return <div>{name} {desc}</div>
     }
     ```
+  * props.children 은 Compoent 사이의 값을 의미
+    ```
+    function App() {
+      return (
+        <Wrapper>
+          <Hello/>  -> children
+        </Wrapper>
+      );
+    }
+    function Wrapper ({children}) {
+        return <div>{children}</div>
+    }
+    ```
   * ES6 stage-2 의 transform-class-properties 문법으로 default 초기화 가능
     ```
     class TestComponent extends Component {
