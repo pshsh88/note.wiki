@@ -78,7 +78,7 @@
   * 문자열 이외의 값 전달 시에는 { } 로 감싸서 전달해야 함.
   * [functional component](https://velopert.com/2994) 를 사용하는 경우에는<br>
     props를 구조분해 하는 경우 {} 로 분해하여 전달하여 props. 으로 참조하지 않고 바로 참조 가능<br>
-    ```
+    ```javascript
     function TestComponent() {
        return <div>{props.name} {props.desc}</div>
     }
@@ -87,7 +87,7 @@
     }
     ```
   * props.children 은 Compoent 사이의 값을 의미
-    ```
+    ```javascript
     function App() {
       return (
         <Wrapper>
