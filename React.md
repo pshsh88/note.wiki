@@ -15,9 +15,9 @@
 ## [JSX](https://reactjs.org/docs/introducing-jsx.html)
 * HTML 형태로 입력하지만 javascript 로 변환되어 처리 됨 (https://babeljs.io/ 에서 테스트 가능)
 * 컴포넌트 내부 DOM 트리 구조를 하나의 부모 Element로 리턴해야 함.
-* [Fragment](https://reactjs.org/docs/fragments.html)
-  : 불필요한 div로 감싸지 않고 Fragment로 처리 가능
-  : <React.Fragment></React.Fragment> 또는 <> </>
+* [Fragment](https://reactjs.org/docs/fragments.html)<br>
+  : 불필요한 div로 감싸지 않고 Fragment로 처리 가능<br>
+  : <React.Fragment></React.Fragment> 또는 <> </><br>
    ```javascript
    render() {
      return (
@@ -76,6 +76,16 @@
 ## [Component](https://reactjs.org/docs/components-and-props.html)
 * props
   * 문자열 이외의 값 전달 시에는 { } 로 감싸서 전달해야 함.
+  * [functional component](https://velopert.com/2994) 를 사용하는 경우에는<br>
+    props를 구조분해 하는 경우 {} 로 분해하여 전달하여 props. 으로 참조하지 않고 바로 참조 가능<br>
+    ```
+    function TestComponent() {
+       return <div>{props.name} {props.desc}</div>
+    }
+    function TestComponent({name, desc}) {
+       return <div>{name} {desc}</div>
+    }
+    ```
   * ES6 stage-2 의 transform-class-properties 문법으로 default 초기화 가능
     ```
     class TestComponent extends Component {
