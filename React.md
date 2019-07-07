@@ -340,55 +340,58 @@
       ```
   * state 값 업데이트 시 직접 접근으로 하는 경우 컴포넌트 리렌더링이 트리거링 되지 않으므로 주의
     * this.forceUpdate() 로 강제 리렌더링은 가능하나 비효율적
+  * array 렌더링
+    * array 렌더링은 리렌더링을 트리거링 하기 위해서는 array의 불변성을 유지하면서 변경을 해주어야 함.
+      * 기존 array는 변경하지 않고 새 array에 값을 반영하여 처리
+        ```javascript
+        const testArrays = [1, 2, 3];
+        [...testArrays, 4] 또는 testArrays.concat(4); 로 새로 생성된 값을 State로 세팅.
+        ```
+      * object도 마찬가지이다.
+    * array 렌더링 시에는 리렌더링 효율을 위해 key를 꼭 지정해주어야 함.
+      ```javascript
+      import React from 'react';
+
+      function User({user}) {
+          return (
+              <div>
+                  <b>{user.username}</b> <span>({user.email})</span>
+              </div>
+          )
+      }
+
+      function UserList() {
+          const users=[
+              {
+                  id:1,
+                  username: 'test1',
+                  email: 'test1@naver.com'
+              },
+              {
+                  id:2,
+                  username: 'test2',
+                  email: 'test2@naver.com'
+              }
+          ]
+
+          return (
+              <div>
+                  {
+                      users.map(
+                          user => (<User user={user} key={user.id}/>)
+                      )
+                  } 
+              </div>
+          )
+      }
+
+      export default UserList;
+      ```
 
 * [ref](https://reactjs.org/docs/refs-and-the-dom.html)
   * DOM에 참조해야 할 일이 있을때 사용
   * functional component에서는 [useRef](https://reactjs.org/docs/hooks-reference.html#useref)를 사용해야 함.
   * 리렌더링에 연관 없는 계속해서 유지되는 값을 관리하고 싶을때에도 사용할 수 있음.
-
-* array 렌더링
-  * array 렌더링은 리렌더링을 트리거링 하기 위해서는 array의 불변성을 유지하면서 변경을 해주어야 함.
-    * 기존 array는 변경하지 않고 새 array에 값을 반영하여 처리
-    * object도 마찬가지이다.
-  * array 렌더링 시에는 리렌더링 효율을 위해 key를 꼭 지정해주어야 함.
-    ```javascript
-    import React from 'react';
-
-    function User({user}) {
-        return (
-            <div>
-                <b>{user.username}</b> <span>({user.email})</span>
-            </div>
-        )
-    }
-
-    function UserList() {
-        const users=[
-            {
-                id:1,
-                username: 'test1',
-                email: 'test1@naver.com'
-            },
-            {
-                id:2,
-                username: 'test2',
-                email: 'test2@naver.com'
-            }
-        ]
-
-        return (
-            <div>
-                {
-                    users.map(
-                        user => (<User user={user} key={user.id}/>)
-                    )
-                } 
-            </div>
-        )
-    }
-
-    export default UserList;
-    ```
 
 ## [Event](https://reactjs.org/docs/events.html)
 * 이벤트 사용 시 주의 사항
