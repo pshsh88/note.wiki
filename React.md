@@ -174,6 +174,7 @@
         ```javascript
         const testArrays = [1, 2, 3];
         [...testArrays, 4] 또는 testArrays.concat(4); 로 새로 생성된 값을 State로 세팅.
+        testArrays.filter(...); 로 array의 특정 아이템을 제외하여 State 세팅.
         ```
       * object도 마찬가지이다.
     * array 렌더링 시에는 리렌더링 효율을 위해 key를 꼭 지정해주어야 함.
