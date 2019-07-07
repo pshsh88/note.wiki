@@ -3,6 +3,7 @@
 * Yarn : 패키지 매니저
 * VS Code : 에디터
 * Git : 형상 관리
+* 기타 : codesandbox.io -> 웹브라우저에서 edit
 
 ## React의 필요성?
 * 사용자의 인터렉션에 의한 변경들을 DOM을 직접 컨트롤하여 반영해야 함.
