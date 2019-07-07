@@ -77,7 +77,7 @@
     ```
 
 ## [Component](https://reactjs.org/docs/components-and-props.html)
-* functional Component
+* functional component
   * ES6의 Class를 사용하지 않고 function 형태로 정의한 Component
   * Compoent의 Life Cycle API 및 state 관리를 위해서는 Class로 정의해야 함.
   * 단순 props 전달만 받는 간단한 Component 작성 시 사용. 
@@ -167,6 +167,10 @@
       ```
   * state 값 업데이트 시 직접 접근으로 하는 경우 컴포넌트 리렌더링이 트리거링 되지 않으므로 주의
     * this.forceUpdate() 로 강제 리렌더링은 가능하나 비효율적
+
+* [ref](https://reactjs.org/docs/refs-and-the-dom.html)
+  * DOM에 참조해야 할 일이 있을때 사용
+  * functional component에서는 [useRef](https://reactjs.org/docs/hooks-reference.html#useref)를 사용해야 함.
 
 ## [Event](https://reactjs.org/docs/events.html)
 * 이벤트 사용 시 주의 사항
