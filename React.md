@@ -172,6 +172,47 @@
   * DOM에 참조해야 할 일이 있을때 사용
   * functional component에서는 [useRef](https://reactjs.org/docs/hooks-reference.html#useref)를 사용해야 함.
 
+* array 렌더링
+  * array 렌더링 시에는 리렌더링 효율을 위해 key를 꼭 지정해주어야 함.
+    ```javascript
+    import React from 'react';
+
+    function User({user}) {
+        return (
+            <div>
+                <b>{user.username}</b> <span>({user.email})</span>
+            </div>
+        )
+    }
+
+    function UserList() {
+        const users=[
+            {
+                id:1,
+                username: 'test1',
+                email: 'test1@naver.com'
+            },
+            {
+                id:2,
+                username: 'test2',
+                email: 'test2@naver.com'
+            }
+        ]
+
+        return (
+            <div>
+                {
+                    users.map(
+                        user => (<User user={user} key={user.id}/>)
+                    )
+                } 
+            </div>
+        )
+    }
+
+    export default UserList;
+    ```
+
 ## [Event](https://reactjs.org/docs/events.html)
 * 이벤트 사용 시 주의 사항
   * 이름은 camelCase로 작성
