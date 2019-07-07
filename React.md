@@ -79,6 +79,34 @@
   * Compoent의 Life Cycle API 및 state 관리를 위해서는 Class로 정의해야 함.
   * 단순 props 전달만 받는 간단한 Component 작성 시 사용. 
     * React 16.8 version 부터는 functional Component도 state 관리가 가능해짐.
+      * [react hooks의 useState](https://reactjs.org/docs/hooks-state.html) 사용
+      ```
+        import React, { useState } from 'react';
+
+        function Counter () {
+            const numberState = useState(0);
+            const number = numberState[0];
+            const setNumber = numberState[1];
+
+            const onIncrease = () => {
+                setNumber(prevNumber => prevNumber + 1); // 함수형 업데이트도 가능
+            }
+
+            const onDecrease = () => {
+                setNumber (number - 1);
+            }
+
+            return (
+                <div>
+                    <h1>{number}</h1>
+                    <button onClick={onIncrease}>+1</button>
+                    <button onClick={onDecrease}>-1</button>
+                </div>
+            )
+        }
+
+        export default Counter;
+      ```
 * props
   * 문자열 이외의 값 전달 시에는 { } 로 감싸서 전달해야 함.
   * [functional component](https://velopert.com/2994) 를 사용하는 경우에는<br>
