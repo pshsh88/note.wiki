@@ -148,6 +148,7 @@
     * number, string 뿐 아니라 oneOf, arrayOf, shape등 디테일하게 가능
 
 * [state](https://reactjs.org/docs/state-and-lifecycle.html)
+  * functional component의 경우 [useState](https://reactjs.org/docs/hooks-state.html) 사용
   * this.setState
     ```
     this.setState({
