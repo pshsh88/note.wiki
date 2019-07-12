@@ -13,4 +13,4 @@
 #### - [ReactiveX](https://github.com/pshsh88/note/wiki/ReactiveX)
 
 ## 서버
-#### - [서버 자원 이슈 트래킹]()
+#### - [서버 자원 이슈 트래킹](https://github.com/pshsh88/note/wiki/%EC%84%9C%EB%B2%84-%EC%9E%90%EC%9B%90-%EC%9D%B4%EC%8A%88-%ED%8A%B8%EB%9E%98%ED%82%B9)
