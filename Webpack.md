@@ -1,1 +1,35 @@
-##
+## Webpack 이란?
+  - Javascript Static Module Bundler
+  - 의존성이 있는 모듈들을 하나의 파일로 패키징해주는 역할
+    - 여러 파일을 다운로드 하는 것은 네트워크 비용 측면에서 불리할 수 있다.<br>
+      (브라우저별 동시 다운로드 가능한 커넥션 갯수 제한되어 있음)
+  - 여러 파일로 관리하게 되는 경우 각 파일간의 변수 충돌 등의 스코프 이슈가 발생할 수 있음.
+
+## Webpack의 역할
+  - 모든 의존 모듈을 올바른 순서로 불러오도록 함.
+  - 모든 의존 모듈을 한 번씩만 불러오도록 함
+  - 자바스크립트 파일이 가능한 한 적은 파일로 묶여지도록 함 (정적 자원)
+  - Loader를 이용한 전처리 작업도 수행 가능
+    - JSX, Jade, CoffeScript 파일을 자바스크립트로 변환
+    - ES6 미지원 브라우저를 대응하기 위해 ES6+ 코드를 ES6 코드로 변환
+    - Sass나 Compass로 작성된 스타일을 CSS로 변환
+    - 스프라이트 이미지를 하나의 PNG 파일이나 JPG 파일 또는 인라인 데이터 URI 이미지로 최적화
+
+## Webpack 적용
+  - Webpack 설치
+    ```
+    npm install -g webpack
+    ```
+  - [Webpack 설정 ( webpack.config.js )](https://webpack.js.org/configuration/)
+    - [Entry and Context](https://webpack.js.org/configuration/entry-context/)
+      - entry
+        - build를 시작할 파일에 대한 정의 (번들링 시작 포인트)
+        - 동적으로 로드되는 파일들은 entry가 아니다.
+        - HTML 페이지 하나당 하나의 entry를 가진다고 보면 됨.
+      - context
+        - entry point와 loader에서의 기본 경로 (절대 경로)
+        - default 값은 현재 작업중인 디렉터리
+    - [output](https://webpack.js.org/configuration/output/)
+      - 경로 및 이름 등 번들링 결과물와 관련된 다양한 설정 가능
+    ```
+    ```
