@@ -26,6 +26,7 @@
         - build를 시작할 파일에 대한 정의 (번들링 시작 포인트)
         - 동적으로 로드되는 파일들은 entry가 아니다.
         - HTML 페이지 하나당 하나의 entry를 가진다고 보면 됨.
+        - function으로 동적으로 설정도 가능
       - context
         - entry point와 loader에서의 기본 경로 (절대 경로)
         - default 값은 현재 작업중인 디렉터리
