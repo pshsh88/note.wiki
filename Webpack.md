@@ -121,5 +121,25 @@
         }
         };
         ```
+      - HMR (Hot Module Replacement)
+        - 어플리케이션의 변경 사항을 현재 상태를 유지하며 반영해주는 기능
+        ```
+        module.exports = {
+          entry: './src/index.js',
+          output: {
+            ...
+            publicPath: '/'
+          },
+          ...
+          plugins: [
+            new webpack.HotModuleReplacementPlugin(),
+            ...
+          ],
+          devServer: {
+            ...
+            hot: true
+          }
+        };
+        ```
     - 기타 참고 링크
       [webpack 관련 혼란스러운 사항들](http://webframeworks.kr/tutorials/translate/webpack-the-confusing-parts/)
