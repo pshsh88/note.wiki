@@ -121,7 +121,7 @@
         }
         };
         ```
-      - HMR (Hot Module Replacement)
+      - [HMR (Hot Module Replacement)](https://webpack.js.org/concepts/hot-module-replacement/)
         - 어플리케이션의 변경 사항을 현재 상태를 유지하며 반영해주는 기능
         ```
         module.exports = {
