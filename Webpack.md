@@ -65,5 +65,61 @@
         ```
     - [Plugins](https://webpack.js.org/configuration/plugins/)
       - build 과정에서 필요한 추가적인 설정들을 플러그인을 통해 할 수 있다.
-    ```
-    ```
+      - loader 와는 다르게 빌드된 결과물에 대한 최적화를 위한 설정을 추가로 할 수 있음.
+        ```
+        var webpack = require('webpack');
+        // importing plugins that do not come by default in webpack
+        var ExtractTextPlugin = require('extract-text-webpack-plugin');
+        var DashboardPlugin = require('webpack-dashboard/plugin');
+
+        // adding plugins to your configuration
+        module.exports = {
+        //...
+        plugins: [
+            new ExtractTextPlugin({
+            filename: 'build.min.css',
+            allChunks: true,
+            }),
+            new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),
+            // compile time plugins
+            new webpack.DefinePlugin({
+            'process.env.NODE_ENV': '"production"',
+            }),
+            // webpack-dev-server enhancement plugins
+            new DashboardPlugin(),
+            new webpack.HotModuleReplacementPlugin(),
+        ]
+        };
+        ```
+    - [Devtool](https://webpack.js.org/configuration/devtool/)
+      - 컴파일된 소스 코드에서 원본 JSX 소스 코드로 적절하게 연결되도록 함 .
+      - source-map 등 어떤 형태로 소스를 매핑할지에 대한 다양한 옵션이 있음.
+        ```
+        module.exports = {
+            ...
+            devtool: 'inline-source-map',
+            ...
+        };
+        ```
+    - [Mode](https://webpack.js.org/configuration/mode/)
+      - mode에 따른 최적화 옵션을 수행한다 (none, development, production)
+      - default - production
+    - [Watch](https://webpack.js.org/configuration/watch/)
+      - 파일 변경 사항을 감지하여 rebuild 해주는 설정
+    - [DevServer](https://webpack.js.org/configuration/dev-server/)
+      - 별도의 Tomcat 등의 Web Application 을 띄우지 않고 node.js로 뜨는 개발 서버 <br>
+        webpack-dev-server를 사용하기 위한 설정 (CLI로 옵션을 전달할 수도 있음)
+        ```
+        var path = require('path');
+
+        module.exports = {
+        //...
+        devServer: {
+            contentBase: path.join(__dirname, 'dist'),
+            compress: true,
+            port: 9000
+        }
+        };
+        ```
+    - 기타 참고 링크
+      [webpack 관련 혼란스러운 사항들](http://webframeworks.kr/tutorials/translate/webpack-the-confusing-parts/)
