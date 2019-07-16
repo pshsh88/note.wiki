@@ -36,6 +36,33 @@
       - 자바스크립트가 아닌 다른 타입의 모듈들을 프로젝트 내에서 어떻게 처리할지에 대한 설정
       - Module에는 다양한 옵션들이 제공되는데, 이 중 use (또는 loader) 옵션을 통해 <br>
         css, babel loader등 자바스크립트가 아닌 다른 타입의 파일들에 대한 처리를 할 수 있도록 해줌.
+        ```
+        module.exports = {
+        //...
+        module: {
+            rules: [
+            {
+                //...
+                use: [
+                'style-loader',
+                {
+                    loader: 'css-loader',
+                    options: {
+                    importLoaders: 1
+                    }
+                },
+                {
+                    loader: 'less-loader',
+                    options: {
+                    noIeCompat: true
+                    }
+                }
+                ]
+            }
+            ]
+        }
+        };
+        ```
     - [Plugins](https://webpack.js.org/configuration/plugins/)
       - build 과정에서 필요한 추가적인 설정들을 플러그인을 통해 할 수 있다.
     ```
