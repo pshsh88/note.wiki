@@ -125,7 +125,7 @@
 
       ```
       - MyComponent.test.js.snap
-      ```
+      ```javascript
       // Jest Snapshot v1, https://goo.gl/fbAQLP
 
       exports[`MyComponent should match the snapshot 1`] = `
