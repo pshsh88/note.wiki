@@ -4,7 +4,7 @@
 #### - [VS Code](https://github.com/pshsh88/note/wiki/VS-Code)
 #### - Git
 #### - [Webpack](https://github.com/pshsh88/note/wiki/Webpack)
-#### - [Jest](https://github.com/pshsh88/note/wiki/Webpack)
+#### - [Jest](https://github.com/pshsh88/note/wiki/Jest)
  
 ## 개발 기술
 #### - [React](https://github.com/pshsh88/note/wiki/React)
