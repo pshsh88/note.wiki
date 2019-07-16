@@ -124,6 +124,16 @@
       });
 
       ```
+      - MyComponent.test.js.snap
+      ```
+      // Jest Snapshot v1, https://goo.gl/fbAQLP
+
+      exports[`MyComponent should match the snapshot 1`] = `
+      <div>
+        This is a cffustom component
+      </div>
+      `;
+      ```
       - 테스트 결과 (Snapshot 생성 후 내용 변경이 된 경우)
       ```
         FAIL src/MyComponent.test.js
