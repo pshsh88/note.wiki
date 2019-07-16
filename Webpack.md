@@ -36,7 +36,7 @@
       - 자바스크립트가 아닌 다른 타입의 모듈들을 프로젝트 내에서 어떻게 처리할지에 대한 설정
       - Module에는 다양한 옵션들이 제공되는데, 이 중 use (또는 loader) 옵션을 통해 <br>
         css, babel loader등 자바스크립트가 아닌 다른 타입의 파일들에 대한 처리를 할 수 있도록 해줌.
-        ```
+        ```javascript
         module.exports = {
         //...
         module: {
@@ -66,7 +66,7 @@
     - [Plugins](https://webpack.js.org/configuration/plugins/)
       - build 과정에서 필요한 추가적인 설정들을 플러그인을 통해 할 수 있다.
       - loader 와는 다르게 빌드된 결과물에 대한 최적화를 위한 설정을 추가로 할 수 있음.
-        ```
+        ```javascript
         var webpack = require('webpack');
         // importing plugins that do not come by default in webpack
         var ExtractTextPlugin = require('extract-text-webpack-plugin');
@@ -94,7 +94,7 @@
     - [Devtool](https://webpack.js.org/configuration/devtool/)
       - 컴파일된 소스 코드에서 원본 JSX 소스 코드로 적절하게 연결되도록 함 .
       - source-map 등 어떤 형태로 소스를 매핑할지에 대한 다양한 옵션이 있음.
-        ```
+        ```javascript
         module.exports = {
             ...
             devtool: 'inline-source-map',
@@ -109,7 +109,7 @@
     - [DevServer](https://webpack.js.org/configuration/dev-server/)
       - 별도의 Tomcat 등의 Web Application 을 띄우지 않고 node.js로 뜨는 개발 서버 <br>
         webpack-dev-server를 사용하기 위한 설정 (CLI로 옵션을 전달할 수도 있음)
-        ```
+        ```javascript
         var path = require('path');
 
         module.exports = {
@@ -123,7 +123,7 @@
         ```
       - [HMR (Hot Module Replacement)](https://webpack.js.org/concepts/hot-module-replacement/)
         - 어플리케이션의 변경 사항을 현재 상태를 유지하며 반영해주는 기능
-        ```
+        ```javascript
         module.exports = {
           entry: './src/index.js',
           output: {
