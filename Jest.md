@@ -100,7 +100,7 @@
       ```javascript
       import React from "react";
 
-      export const MyComponent = () => <div>This is a cffustom component</div>;
+      export const MyComponent = () => <div>This is a custom component</div>;
 
       export default MyComponent;
       ```
@@ -130,7 +130,7 @@
 
       exports[`MyComponent should match the snapshot 1`] = `
       <div>
-        This is a cffustom component
+        This is a custom component
       </div>
       `;
       ```
