@@ -275,3 +275,12 @@
      }
   }  
   ```
+
+## [React Hooks](https://reactjs.org/docs/hooks-intro.html)
+* functional components에 stateful logic을 사용할 수 있게 해줌.
+* state hook
+  * state 를 관리할 수 있음.
+  ```javascript
+  const [state, setState] = useState(initialState);
+  ```
+  * setState에 state를 넘기거나 function을 넘겨서 처리할 수도 있음.
