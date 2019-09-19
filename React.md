@@ -278,10 +278,26 @@
 
 ## [React Hooks](https://reactjs.org/docs/hooks-intro.html)
 * functional components에 stateful logic을 사용할 수 있게 해줌.
-* state hook
+#### [State Hook](https://reactjs.org/docs/hooks-state.html)
   * state 를 관리할 수 있음.
   ```javascript
   const [state, setState] = useState(initialState);
   ```
   * setState에 state를 넘기거나 function을 넘겨서 처리할수도 있음.
   * useState에 초기 state를 넘기거나 function을 넘겨서 처리할수도 있음.
+#### [Effect Hook](https://reactjs.org/docs/hooks-effect.html)
+  * react는 기본적으로 purely functional을 지향하지만 그에 반하는 것들을 Effect Hook으로 처리 할 수 있음.
+  * 예시
+    * data fetching
+    * timer, logging, ..
+    * dom 조작 (지양)
+  * component render 후에 실행됨
+  * dependency를 추가해서 특정 값이 변경되는 경우에만 실행하도록 할 수 있음.
+    ```javascript
+    useEffect(() => {
+      document.title = `You clicked ${count} times`;
+      console.log('title updated');
+    }, [count]);
+    ```
+    
+  
