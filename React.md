@@ -299,5 +299,19 @@
       console.log('title updated');
     }, [count]);
     ```
-    
+  * useEffect의 didUpdate function에 return을 통해 초기화 로직을 넣을 수 있음
+    * useEffect가 최초 실행 이후에 실행될때 return 의 내용이 먼저 실행되고 didUpdate function내용이 수행됨.
+#### [Hooks Rules](https://reactjs.org/docs/hooks-rules.html)
+  * Top Level에서 호출해야 함
+  * React Functions에서 호출해야 함.
+#### [Hooks API](https://reactjs.org/docs/hooks-reference.html)
+  * useState: Persist value between renders, trigger re-render
+  * useRef: Persist value between renders, no re-render
+  * useEffect: Side effects that run after render
+  * useReducer: useState in reducer pattern
+  * useMemo: Memoize value between renders
+  * useCallback: Persist ref equality between renders
+  ...
+
+
   
