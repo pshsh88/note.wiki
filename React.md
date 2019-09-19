@@ -283,4 +283,5 @@
   ```javascript
   const [state, setState] = useState(initialState);
   ```
-  * setState에 state를 넘기거나 function을 넘겨서 처리할 수도 있음.
+  * setState에 state를 넘기거나 function을 넘겨서 처리할수도 있음.
+  * useState에 초기 state를 넘기거나 function을 넘겨서 처리할수도 있음.
