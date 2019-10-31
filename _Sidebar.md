@@ -7,6 +7,7 @@
 #### - [Jest](https://github.com/pshsh88/note/wiki/Jest)
  
 ## 개발 기술
+#### - [Javascript](https://github.com/pshsh88/note/wiki/Javascript)
 #### - [React](https://github.com/pshsh88/note/wiki/React)
 #### - [ES6](https://github.com/pshsh88/note/wiki/ES6)
 #### - Spring
