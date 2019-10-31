@@ -1,1 +1,16 @@
-##
+## Type
+- 내장 타입
+  - null
+  - undefined
+  - boolean
+  - number
+  - string
+  - object
+  - symbol
+- undefined vs undeclared
+  - undefined : 스코프 내에 변수 선언은 되었지만 값이 할당되지 않음.
+  - undeclared : 스코프 내에 변수 선언 자체가 되어 있지 않음.
+- value vs reference
+  - null, undefined, string, number, boolean, symbol과 같은 원시값은 값 복사
+  - 객체나 함수 등과 같은 합성값은 할당/전달 시 `레퍼런스 사본`을 생성
+- 
