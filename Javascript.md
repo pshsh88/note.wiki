@@ -13,4 +13,9 @@
 - value vs reference
   - null, undefined, string, number, boolean, symbol과 같은 원시값은 값 복사
   - 객체나 함수 등과 같은 합성값은 할당/전달 시 `레퍼런스 사본`을 생성
-- 
+- falsy 값
+  - undefined
+  - null
+  - false
+  - +0, -0, NaN
+  - ""
