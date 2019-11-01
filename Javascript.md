@@ -19,3 +19,9 @@
   - false
   - +0, -0, NaN
   - ""
+- truthy
+  - falsy가 아닌 값
+- 명시적 강제 변환
+  - String(), Number(), Boolean()
+- 암시적 강제 변환
+  - 
