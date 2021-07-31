@@ -122,7 +122,7 @@
        return <div>{name} {desc}</div>
     }
     ```
-  * props.children 은 Compoent 사이의 값을 의미
+  * props.children 은 Component 사이의 값을 의미
     ```javascript
     function App() {
       return (
