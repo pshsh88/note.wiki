@@ -301,6 +301,17 @@
     ```
   * useEffect의 didUpdate function에 return을 통해 초기화 로직을 넣을 수 있음
     * useEffect가 최초 실행 이후에 실행될때 return 의 내용이 먼저 실행되고 didUpdate function내용이 수행됨.
+#### [Ref Hook](https://reactjs.org/docs/hooks-reference.html#useref)
+  * Dom을 직접 참조하기 위해 사용
+  * React에서 관리하는 전역 객체로 컴포넌트의 라이프 사이클과 관계 없이 값을 유지할 수 있고, <br>
+    객체내의 값을 변경하며 관리하기 때문에 re-rendering을 발생시키지 않는 특성을 이용하여<br>
+    컴포넌트에서 값을 유지하여 관리하고 싶은 경우에 사용하기도 함.
+  * 주의
+    - 선언적으로 해결될 수 있는 문제에서의 사용을 지양 (무분별한 사용을 지양하고 state, props를 기본으로!)
+  * 참고
+    - [참고1](https://flyingsquirrel.medium.com/react-%EC%BD%94%EB%93%9C-%EA%B9%8C%EB%B3%B4%EA%B8%B0-useref%EB%8A%94-dom%EC%97%90-%EC%A0%91%EA%B7%BC%ED%95%A0-%EB%95%8C-%EB%BF%90%EB%A7%8C-%EC%95%84%EB%8B%88%EB%9D%BC-%EB%8B%A4%EC%96%91%ED%95%98%EA%B2%8C-%EC%9D%91%EC%9A%A9%ED%95%A0-%EC%88%98-%EC%9E%88%EC%96%B4%EC%9A%94-f0359ad23f3b)
+    - [참고2](https://medium.com/react-native-seoul/react-%EB%A6%AC%EC%95%A1%ED%8A%B8%EB%A5%BC-%EC%B2%98%EC%9D%8C%EB%B6%80%ED%84%B0-%EB%B0%B0%EC%9B%8C%EB%B3%B4%EC%9E%90-07-createref%EC%99%80-useref-%EA%B7%B8%EB%A6%AC%EA%B3%A0-useimperativehandle-2fb5445d168b)
+
 #### [Hooks Rules](https://reactjs.org/docs/hooks-rules.html)
   * Top Level에서 호출해야 함
   * React Functions에서 호출해야 함.
